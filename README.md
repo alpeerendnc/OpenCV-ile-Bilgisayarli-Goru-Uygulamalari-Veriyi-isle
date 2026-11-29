@@ -1,0 +1,1 @@
+# OpenCV-ile-Bilgisayarli-Goru-Uygulamalari-Veriyi-isle
