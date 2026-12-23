@@ -1,74 +1,107 @@
 # OpenCV ile Bilgisayarlı Görü Uygulamaları: Veriyi İşle
 
-OpenCV ve Python ile hazırlanmış, ders ders ilerleyen bilgisayarlı görü uygulamaları. Her ders tek bir dosyadır ve bir önceki dersin üzerine yeni bir kavram ekler: ortam kurulumundan başlayıp görüntü okuma, kamera, kırpma/döndürme, filigran ve işlenmiş video kaydına kadar gider.
+OpenCV ve Python ile hazırlanmış, adım adım ilerleyen 23 uygulama. Proje; ortam kurulumundan başlayıp histogram, filtreleme, kenar algılama, morfoloji, nesne takibi ve KVKK maskelemeye, oradan da YOLOv8 ile gerçek zamanlı yol güvenliği analizine kadar gider. Her dosya tek bir konuyu ele alır ve bir öncekinin üzerine yeni bir kavram ekler.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![OpenCV](https://img.shields.io/badge/OpenCV-cv2-green)
 ![NumPy](https://img.shields.io/badge/NumPy-1.x-orange)
+![YOLOv8](https://img.shields.io/badge/YOLOv8-ultralytics-purple)
 
-## 📚 Dersler
+## 📚 İçerik
 
-| Ders | Dosya | Konu | Öne çıkan kavramlar |
-|------|-------|------|---------------------|
-| 0 | `d00_ortam-testi.py` | Ortam Testi | Sürüm kontrolü, boş tuval, `circle`, `putText` |
-| 1 | `d01_goruntu-okuma.py` | Görüntüyü Tanı | `imread`, `shape`, `imshow`, `waitKey` |
-| 2 | `d02_resim-ve-kamera.py` | Resim ve Kamera | `VideoCapture`, `resize`, `flip`, fonksiyonlara bölme |
-| 3 | `d03_roi-donme-zoom.py` | Kırp, Döndür, Yakınlaştır | ROI, `GaussianBlur`, `warpAffine`, dijital zoom |
-| 4 | `d04_canli-filigran.py` | Canlı Filigran | `cv2.add` ve NumPy farkı, `addWeighted`, klavye kontrolü |
-| 5 | `d05_video-kayit.py` | Video Kaydı | `VideoWriter`, `Canny` kenar algılama, ilerleme çubuğu |
+### 1. Temeller (d00-d05)
 
-### Ders 0: Ortam Testi
-Python, OpenCV, NumPy, Matplotlib ve Pillow sürümlerini yazdırır, siyah bir tuvale yeşil daire ve yazı çizip pencerede gösterir. Kurulumun doğru olduğunu anlamak için ilk çalıştırılacak dosyadır.
+| Dosya | Konu | Öne çıkan kavramlar |
+|-------|------|---------------------|
+| `d00_ortam-testi.py` | Ortam testi | Sürüm kontrolü, boş tuval, `circle`, `putText` |
+| `d01_goruntu-okuma.py` | Görüntüyü tanı | `imread`, `shape`, `imshow`, `waitKey` |
+| `d02_resim-ve-kamera.py` | Resim ve kamera | `VideoCapture`, `resize`, `flip`, fonksiyonlara bölme |
+| `d03_roi-donme-zoom.py` | Kırp, döndür, yakınlaştır | ROI, `GaussianBlur`, `warpAffine`, dijital zoom |
+| `d04_canli-filigran.py` | Canlı filigran | `cv2.add` ve NumPy taşması, `addWeighted` |
+| `d05_video-kayit.py` | Video kaydı | `VideoWriter`, `Canny`, ilerleme çubuğu |
 
-### Ders 1: Görüntüyü Tanı
-`resim/resim.jpg` dosyasını okur. Dosya bulunamazsa turuncu dikdörtgen ve daireden oluşan örnek bir görsel üretir. Görselin boyutunu, yüksekliğini, genişliğini ve kanal sayısını yazdırır.
+### 2. Histogram ve Kontrast (d06-d08)
 
-### Ders 2: Resim ve Kamera
-Ders 1'deki kodu `resim_alma()` fonksiyonuna taşır ve `kamera_alma()` fonksiyonunu ekler. Kamera görüntüsü 400x300'e küçültülür, ayna etkisi için yatay çevrilir. `q` tuşuyla çıkılır.
+| Dosya | Konu | Öne çıkan kavramlar |
+|-------|------|---------------------|
+| `d06_histogram.py` | Histogram analizi | `calcHist`, histogram çizimi, karanlık / parlak / düşük kontrast teşhisi |
+| `d07_kontrast-gelistirme.py` | Kontrast geliştirme | Germe, `equalizeHist`, CLAHE, yerel ve global kontrast farkı, LAB + CLAHE ile renkli görüntü |
+| `d08_canli-histogram.py` | Canlı histogram | Kameradan anlık histogram, işleme kipleri arasında geçiş |
 
-### Ders 3: Kırp, Döndür, Yakınlaştır
-Tek bir panelde dört işlemi gösterir:
-1. ROI seçimi (ilgi alanını dikdörtgenle işaretleme)
-2. Sadece ROI bölgesine bulanıklık uygulama
-3. Görüntüyü 30° döndürme
-4. 2x dijital zoom (merkezden kırpıp büyütme)
+### 3. Gürültü ve Filtreleme (d09-d10)
 
-### Ders 4: Canlı Filigran
-Önce 8 bitlik görüntülerde `250 + 20` işleminin NumPy'da taşıp başa döndüğünü (`14`), `cv2.add` ile ise 255'te doyduğunu gösterir. Sonra kameradan gelen görüntünün üzerine yarı saydam filigran ekler.
+| Dosya | Konu | Öne çıkan kavramlar |
+|-------|------|---------------------|
+| `d09_gurultu-ve-filtreleme.py` | Gürültü ve filtre yarışı | Gaussian ve tuz-biber gürültü, ortalama / Gauss / medyan filtre, PSNR |
+| `d10_canli-gurultu-temizleme.py` | Canlı gürültü temizleme | Bilateral filtre, keskinlik ölçümü (Laplacian), filtrenin sildiği detay, FPS |
 
-| Tuş | İşlev |
-|-----|-------|
-| `+` / `-` | Filigran saydamlığını artır / azalt |
-| `w` / `s` | Parlaklığı artır / azalt |
-| `k` | Kareyi `ciktilar/` klasörüne kaydet |
-| `q` | Çıkış |
+### 4. Kenar Algılama ve Eşikleme (d11-d12)
 
-Filigran metnini `filigran_uret()` fonksiyonundan değiştirebilirsin.
+| Dosya | Konu | Öne çıkan kavramlar |
+|-------|------|---------------------|
+| `d11_kenar-algilama.py` | Kenar algılama | Bulanıklaştırmanın etkisi, Sobel X/Y, Canny eşik değerleri |
+| `d12_adaptif-esikleme.py` | Adaptif eşikleme | Sabit eşik, Otsu, `adaptiveThreshold` (Gaussian / Mean) |
 
-### Ders 5: Video Kaydı
-Kameradan (olmazsa `veri/video/ornek.mp4` dosyasından) görüntü alır, her kareye Canny kenar algılama uygulayıp kenarları yeşil renkte üst üste bindirir ve sonucu `ciktilar/islenmis_video.mp4` olarak kaydeder. Süre varsayılan olarak 10 saniyedir, `q` ile erken bitirilebilir. Terminalde ilerleme çubuğu görünür.
+### 5. Morfoloji ve Renk Maskesi (d13-d14)
+
+| Dosya | Konu | Öne çıkan kavramlar |
+|-------|------|---------------------|
+| `d13_morfolojik-islemler.py` | Morfolojik işlemler | Aşınma, genişleme, açma, kapama, parça ve delik sayımı |
+| `d14_renk-maskesi-morfoloji.py` | Renk maskesi | HSV `inRange`, kaydırıcılar, ekrandaki cismin rengini öğrenme, kırmızı için çift aralık |
+
+### 6. Kontur ve Nesne Takibi (d15-d16)
+
+| Dosya | Konu | Öne çıkan kavramlar |
+|-------|------|---------------------|
+| `d15_kontur-bounding-box-centroid.py` | Kontur analizi | `findContours`, `boundingRect`, `moments`, alan filtresi |
+| `d16_nesne-takibi-cizgi-sayimi.py` | Nesne takibi ve çizgi sayımı | Merkez tabanlı izleyici, sabit kimlik, yörünge izi, çizgiyi geçen araç sayımı |
+
+### 7. Uygulamalar (d17-d22)
+
+| Dosya | Konu | Öne çıkan kavramlar |
+|-------|------|---------------------|
+| `d17_goruntu-isleme-atolye-arayuzu.py` | Atölye arayüzü | `customtkinter` kontrol paneli, video / kamera, güven eşiği, çizilebilir şerit bölgeleri, parlaklık ve kontrast, kayıt |
+| `d18_kvkk-maskeleme.py` | KVKK maskeleme | Haar cascade ile yüz, plaka adayı bulma, bulanıklaştırma / mozaik / düz kapatma |
+| `d19_su-ustu-hedef-tespiti.py` | Su üstü hedef tespiti | Su rengini öğrenme, parlama maskesi, ufuk çizgisi, MOG2 hareket maskesi, renk + hareket kesişimi |
+| `d20_otonom-karar-destek-sistemi.py` | Otonom karar destek sistemi | Hedefe göre yön komutu, mesafe ve hız kestirimi, yasak bölge alarmı, telemetri kaydı |
+| `d21_yolov8-canli-tespit.py` | YOLOv8 canlı tespit | Hazır model, güven eşiği deneyi, model boyutu ve hız kıyaslaması, trafik sınıfları |
+| `d22_gercek-zamanli-yol-guvenligi-analizi.py` | Yol güvenliği analizi | YOLOv8 + ByteTrack, şerit poligonları, yoğunluk durumu, kare atlama, JSON rapor |
+
+## 🎮 Kontroller
+
+Kapanış için hepsinde `q` kullanılır (pencereyi kapatmak da olur).
+
+| Dosya | Tuşlar |
+|-------|--------|
+| `d04` | `+` / `-` saydamlık, `w` / `s` parlaklık, `k` kare kaydet |
+| `d08` | `o` orijinal, `g` germe, `e` eşitleme, `c` CLAHE |
+| `d10` | `1`-`5` filtre seçimi, `+` / `-` çekirdek boyutu |
+| `d12` | `w` / `s` sabit eşik, `e` / `d` blok boyutu, `r` / `f` C değeri, `m` yöntem |
+| `d14` | `p` rengi öğren, `m` morfolojiyi aç / kapa, kaydırıcılarla HSV ayarı |
+| `d18` | `y` yöntem değiştir, `i` kutuları göster / gizle, `s` kaydet |
+| `d19` | `1` renk, `2` hareket, `3` kesişim, `o` su rengini yeniden öğren, `u` / `j` ufuk |
+| `d21` | `+` / `-` güven eşiği, `t` sadece trafik sınıfları |
+| `d22` | `a` / `z` kare atlama, `+` / `-` güven eşiği |
 
 ## 🗂️ Proje Yapısı
 
 ```
 OpenCV-ile-Bilgisayarli-Goru-Uygulamalari-Veriyi-isle/
-├── d00_ortam-testi.py
-├── d01_goruntu-okuma.py
-├── d02_resim-ve-kamera.py
-├── d03_roi-donme-zoom.py
-├── d04_canli-filigran.py
-├── d05_video-kayit.py
+├── d00_ortam-testi.py ... d22_gercek-zamanli-yol-guvenligi-analizi.py
 ├── resim/
-│   └── resim.jpg          # Ders 1 ve 2 için örnek görsel
+│   └── resim.jpg                  # d01, d02
 ├── veri/
-│   ├── resim/ornek.jpg    # Ders 3 için örnek görsel
-│   └── video/ornek.mp4    # Kamera yoksa Ders 4 ve 5 bu videoyu kullanır
-├── ciktilar/              # Kaydedilen kareler ve videolar (otomatik oluşur)
+│   ├── resim/ornek.jpg            # d03, d07, d09, d11, d15
+│   ├── resim/trafik.jpg           # d21 (isteğe bağlı)
+│   ├── video/ornek.mp4            # kamera yoksa yedek video
+│   ├── video/trafik.mp4           # d22
+│   └── modeller/                  # d18 (isteğe bağlı Haar modeli)
+├── ciktilar/                      # kayıtlar ve raporlar (otomatik oluşur)
 ├── requirements.txt
 └── README.md
 ```
 
-> Örnek görsel veya video yoksa Ders 1-3 otomatik olarak üretilmiş test görseliyle çalışır. Ders 4 ve 5 için kamera ya da `ornek.mp4` gerekir.
+> Örnek görsel yoksa çoğu ders kendi ürettiği yapay görüntüyle çalışır. `d16`, `d19` ve `d20` varsayılan olarak yapay sahneyle çalışır, kamera gerekmez.
 
 ## ⚙️ Kurulum
 
@@ -78,9 +111,27 @@ cd OpenCV-ile-Bilgisayarli-Goru-Uygulamalari-Veriyi-isle
 
 conda create -n opencv_env python=3.11
 conda activate opencv_env
+```
 
+**Temel dersler (d00-d16, d18-d20):**
+
+```bash
 pip install opencv-python numpy matplotlib pillow
 ```
+
+**Arayüz (d17):**
+
+```bash
+pip install customtkinter
+```
+
+**YOLOv8 dersleri (d21-d22):**
+
+```bash
+pip install ultralytics lap
+```
+
+> `ultralytics` PyTorch'u da kurar (yaklaşık 2 GB). İlk çalıştırmada `yolov8s.pt` modeli internetten indirilir.
 
 Kurulumu test et:
 
@@ -94,13 +145,14 @@ Dersleri sırayla çalıştır:
 
 ```bash
 python d01_goruntu-okuma.py
-python d02_resim-ve-kamera.py
-python d03_roi-donme-zoom.py
-python d04_canli-filigran.py
-python d05_video-kayit.py
+python d06_histogram.py
+python d12_adaptif-esikleme.py
+python d22_gercek-zamanli-yol-guvenligi-analizi.py
 ```
 
-Görüntü pencerelerini kapatmak için pencere seçiliyken herhangi bir tuşa bas (kamera ve video derslerinde `q`).
+- `d07` ve `d08`, `d06_histogram.py` dosyasını içe aktarır; üçü de aynı klasörde olmalı.
+- `d18` ve `d21` açıldığında terminalden seçim ister (1 / 2 / 3).
+- `d22` için `veri/video/trafik.mp4` dosyası yoksa kamerayı dener.
 
 ## 🔧 Sık Karşılaşılan Sorunlar
 
@@ -108,13 +160,19 @@ Görüntü pencerelerini kapatmak için pencere seçiliyken herhangi bir tuşa b
 Kodu çalıştıran Python ile paketi kurduğun Python farklıdır. `python -m pip install opencv-python` ile kur ve editörde doğru yorumlayıcıyı seç.
 
 **NumPy sürüm uyumsuzluğu**
-Anaconda'nın base ortamındaki bazı paketler NumPy 2.x ile uyumlu değildir. Ayrı bir ortam kullanmak en temiz çözümdür.
+Anaconda'nın base ortamındaki bazı paketler NumPy 2.x ile uyumlu değildir. Ayrı bir sanal ortam kullanmak en temiz çözümdür.
 
 **Kamera açılmıyor**
 Kamerayı başka bir uygulama kullanıyor olabilir. `cv2.VideoCapture(0)` yerine `1` dene ya da `veri/video/ornek.mp4` dosyasını ekle.
 
 **Video kaydedilemiyor**
-Kodek sorunu olabilir. `mp4v` yerine `XVID` kodeğini ve `.avi` uzantısını dene.
+`mp4v` yerine `XVID` kodeğini ve `.avi` uzantısını dene.
+
+**`d18` yüzleri maskelemiyor**
+Haar yüz modeli bulunamamıştır. `haarcascade_frontalface_default.xml` dosyasını `veri/modeller/` klasörüne koy. Plaka tespiti kesin sonuç vermez, "plaka adayı" bulur.
+
+**`d21` / `d22` çok yavaş**
+CPU'da YOLOv8 yavaş çalışır. `d22` içinde `a` tuşuyla kare atlamayı artır ya da `yolov8n.pt` gibi daha küçük bir model kullan.
 
 ## 🙏 Kaynak
 
@@ -123,5 +181,4 @@ Bu çalışmalar `@danismanliogrenme` workshop içeriği takip edilerek hazırla
 ## 👤 Yazar
 
 **Alperen Dinç**
-GitHub: [@alpeerendnc-Alperen DİNÇ](https://github.com/alpeerendnc)
-
+GitHub: [@kullanici-adi](https://github.com/kullanici-adi)
