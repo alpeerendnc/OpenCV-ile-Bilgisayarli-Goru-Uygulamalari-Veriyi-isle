@@ -181,4 +181,4 @@ Bu çalışmalar `@danismanliogrenme` workshop içeriği takip edilerek hazırla
 ## 👤 Yazar
 
 **Alperen Dinç**
-GitHub: [@kullanici-adi](https://github.com/kullanici-adi)
+GitHub: [@alpeerendnc](https://github.com/alpeerendnc)
